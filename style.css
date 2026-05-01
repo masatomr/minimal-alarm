@@ -1,0 +1,170 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f0f0f;
+  color: #fff;
+  font-family: 'Helvetica Neue', sans-serif;
+}
+
+.container {
+  text-align: center;
+  width: 360px;
+}
+
+.clock {
+  font-size: 72px;
+  font-weight: 200;
+  letter-spacing: 4px;
+  color: #fff;
+  margin-bottom: 48px;
+  font-variant-numeric: tabular-nums;
+}
+
+.alarm-section h2 {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 16px;
+}
+
+.alarm-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+input[type="time"] {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #fff;
+  font-size: 32px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  outline: none;
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+}
+
+input[type="time"]:focus {
+  border-color: #555;
+}
+
+button#setBtn {
+  width: 100%;
+  padding: 14px;
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: opacity 0.15s;
+}
+
+button#setBtn:hover {
+  opacity: 0.85;
+}
+
+.alarm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alarm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.alarm-item .delete {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.15s;
+  padding: 0 4px;
+}
+
+.alarm-item .delete:hover {
+  color: #e55;
+}
+
+.alarm-item.active {
+  border: 1px solid #444;
+}
+
+/* Ringing overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.ring-box {
+  text-align: center;
+}
+
+.bell {
+  font-size: 80px;
+  animation: shake 0.4s infinite alternate;
+}
+
+@keyframes shake {
+  from { transform: rotate(-15deg); }
+  to   { transform: rotate(15deg); }
+}
+
+#ringLabel {
+  font-size: 28px;
+  font-weight: 300;
+  margin: 24px 0 32px;
+  letter-spacing: 2px;
+}
+
+#stopBtn {
+  padding: 16px 48px;
+  background: #e55;
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: opacity 0.15s;
+}
+
+#stopBtn:hover {
+  opacity: 0.85;
+}
